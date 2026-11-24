@@ -22,7 +22,7 @@ En Windows con Git Bash, para probar con la ruta de GitHub Pages:
 | `src/assets/img/` | Fotos (se optimizan solas al compilar). |
 | `src/components/` | Secciones: hero, menú de servicios, equipo, lookbook, sucursales, contacto… |
 | `src/pages/` | Páginas. `servicios/[slug].astro` y `sucursales/[slug].astro` generan una página por categoría/sucursal. |
-| `src/scripts/` | Interacciones (menú, buscador, carrusel, línea dorada…). |
+| `src/scripts/` | Interacciones (menú, buscador, carrusel, línea plateada…). |
 | `src/styles/` | Estilos globales y de páginas internas. |
 | `public/` | Favicon e imagen para compartir en redes. |
 | `propuesta/`, `version-anterior/` | Material de trabajo; no se publica. |

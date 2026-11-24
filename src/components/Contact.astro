@@ -25,7 +25,7 @@ const H = headingTag;
       <div class="field"><label for="cBranch">Sucursal</label><select id="cBranch" name="sucursal"><option>Cualquiera</option>{BRANCHES.map((b) => <option>{b.colonia}</option>)}</select></div>
       <div class="field"><label for="cSvc">Servicio</label><select id="cSvc" name="servicio"><option>Asesoría</option>{CATS.map((c) => <option>{c.t}</option>)}</select></div>
       <div class="field full"><label for="cMsg">Mensaje</label><textarea id="cMsg" name="mensaje" placeholder="Cuéntanos qué buscas o comparte tu duda"></textarea></div>
-      <div class="send full"><button class="btn btn-gold" type="submit">Enviar por WhatsApp</button><p>Se abre WhatsApp con tu mensaje listo. Te respondemos en horario de salón.</p><span class="err" id="cErr" role="alert" hidden>Escribe tu nombre para continuar.</span></div>
+      <div class="send full"><button class="btn btn-silver" type="submit">Enviar por WhatsApp</button><p>Se abre WhatsApp con tu mensaje listo. Te respondemos en horario de salón.</p><span class="err" id="cErr" role="alert" hidden>Escribe tu nombre para continuar.</span></div>
     </form>
   </div>
 </section>

@@ -37,7 +37,7 @@ const footCats = CATS.filter((c) => ['rubios', 'color', 'corte', 'trat', 'novias
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
-  <meta name="theme-color" content="#130e0c" />
+  <meta name="theme-color" content="#0d0e10" />
   <link rel="icon" type="image/png" sizes="32x32" href={u('/favicon-32.png')} />
   <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
   <link rel="sitemap" href={u('/sitemap-index.xml')} />
@@ -70,7 +70,7 @@ const footCats = CATS.filter((c) => ['rubios', 'color', 'corte', 'trat', 'novias
         {NAV.map(([href, label]) => <li><a href={u(href)} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a></li>)}
       </ul></nav>
       <div class="right">
-        <a class="btn btn-gold" href={wa()} target="_blank" rel="noopener">Reservar</a>
+        <a class="btn btn-silver" href={wa()} target="_blank" rel="noopener">Reservar</a>
         <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
       </div>
     </div>
@@ -116,7 +116,7 @@ const footCats = CATS.filter((c) => ['rubios', 'color', 'corte', 'trat', 'novias
     </div>
   </footer>
 
-  <div class="dock" id="dock"><a class="btn btn-gold" href={wa()} target="_blank" rel="noopener">Reservar por WhatsApp</a></div>
+  <div class="dock" id="dock"><a class="btn btn-silver" href={wa()} target="_blank" rel="noopener">Reservar por WhatsApp</a></div>
 
   <script>
     import '../scripts/global.js';

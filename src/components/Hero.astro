@@ -3,6 +3,13 @@ import { Image } from 'astro:assets';
 import { IMG } from '../lib/images.js';
 import { wa } from '../data/site.js';
 import { u } from '../lib/url.js';
+import { LOOKS } from '../data/looks.js';
+// Carrusel: tres retratos sobrios del lookbook (alt, nombre y estilista salen de looks.js).
+const SLIDES = [
+  { img: 'lb-bob', pos: '50% 26%' },
+  { img: 'lb-ombre', pos: '50% 24%' },
+  { img: 'lb-bobdark', pos: '50% 22%' },
+].map((s) => ({ ...s, ...LOOKS.find((l) => l.img === s.img) }));
 ---
 <section class="hero wrap" id="hero">
   <div class="grid">
@@ -11,15 +18,24 @@ import { u } from '../lib/url.js';
       <h1><span class="ln"><span>Belleza</span></span><span class="ln indent"><span>con <em>firma.</em></span></span></h1>
       <p class="sub">Color, corte y estilismo diseñados para tu rostro, tu textura y tu rutina. Aquí cada estilista firma su trabajo.</p>
       <div class="ctas">
-        <a class="btn btn-gold" href={wa('Hola, me gustaría agendar una cita en Max Torrado Salón.')} target="_blank" rel="noopener">Reservar mi cita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a class="btn btn-silver" href={wa('Hola, me gustaría agendar una cita en Max Torrado Salón.')} target="_blank" rel="noopener">Reservar mi cita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         <a class="btn btn-line" href={u('/equipo/')}>Conocer al equipo</a>
       </div>
     </div>
     <div class="frame-wrap">
-      <div class="frame" id="heroFrame">
-        <Image id="heroImg" src={IMG.hero} alt="Mujer con cabello castaño iluminado en tonos dorados, sobre fondo oscuro" widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 84vw, 540px" loading="eager" fetchpriority="high" style="object-position:50% 22%" />
+      <div class="frame" id="heroFrame" role="group" aria-roledescription="carrusel" aria-label="Looks destacados">
+        <div class="slides" id="heroSlides">
+          {SLIDES.map((s, i) => (
+            <figure class={i === 0 ? 'slide on' : 'slide'} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 84vw, 540px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
+              <figcaption class="tag">{s.n} · {s.who}</figcaption>
+            </figure>
+          ))}
+        </div>
         <div class="sheen"></div>
-        <span class="tag">Balayage dorado · Valeria</span>
+        <div class="hdots" role="tablist" aria-label="Elegir foto">
+          {SLIDES.map((s, i) => <button type="button" role="tab" class={i === 0 ? 'on' : ''} aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Foto ${i + 1}: ${s.n}`}></button>)}
+        </div>
       </div>
     </div>
   </div>
@@ -43,9 +59,29 @@ import { u } from '../lib/url.js';
   });
   else if (!RM) { let t = 0; (function s() { t += 0.006; frame.style.setProperty('--mx', 50 + Math.sin(t) * 40 + '%'); frame.style.setProperty('--my', 30 + Math.cos(t * 0.7) * 20 + '%'); requestAnimationFrame(s); })(); }
   if (!RM) {
-    gsap.to('#heroImg', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroSlides img', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero h1', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
+  // carrusel: fundido cada 5 s; pausa con el cursor, el foco o pestaña oculta; sin giro automático si se prefiere menos movimiento
+  const slides = [...frame.querySelectorAll('.slide')];
+  const dots = [...frame.querySelectorAll('.hdots button')];
+  let cur = 0, timer = 0, sx = 0, hover = false;
+  const go = (n) => {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((el, i) => { el.classList.toggle('on', i === cur); el.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+    dots.forEach((d, i) => { d.classList.toggle('on', i === cur); d.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+  };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const play = () => { if (RM || timer || document.hidden || hover || frame.querySelector(':focus-visible')) return; timer = setInterval(() => go(cur + 1), 5000); };
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); stop(); play(); }));
+  frame.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
+  frame.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; play(); } });
+  frame.addEventListener('focusin', () => { if (frame.querySelector(':focus-visible')) stop(); });
+  frame.addEventListener('focusout', play);
+  frame.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); stop(); play(); } }, { passive: true });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+  play();
   // destellos del logo alrededor de la foto
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12 7-.6 11.4-5.6 12-12z"/></svg>';
   [[-4, 14, 16, 0], [97, 4, 11, 1.1], [101, 52, 14, 2], [-5, 70, 9, 0.6], [90, 95, 12, 1.7]].forEach(([x, y, s, d]) => {

@@ -1,4 +1,4 @@
-// Dibuja la línea dorada por las secciones de la home y la revela con el scroll.
+// Dibuja la línea plateada por las secciones de la home y la revela con el scroll.
 // Cada tramo sale y llega en vertical, así todas las uniones son curvas continuas.
 import { $, $$, RM } from './dom.js';
 
