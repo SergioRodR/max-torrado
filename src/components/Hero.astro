@@ -3,18 +3,18 @@ import { Image } from 'astro:assets';
 import { IMG } from '../lib/images.js';
 import { wa } from '../data/site.js';
 import { u } from '../lib/url.js';
-import { LOOKS } from '../data/looks.js';
-// Carrusel: tres retratos sobrios del lookbook (alt, nombre y estilista salen de looks.js).
+// Carrusel: tres fotos sobrias donde el protagonista es el cabello (Unsplash, licencia libre).
+// Son de banco, no trabajos del salón: por eso la etiqueta dice la técnica y no el nombre de un estilista.
 const SLIDES = [
-  { img: 'lb-bob', pos: '50% 26%' },
-  { img: 'lb-ombre', pos: '50% 24%' },
-  { img: 'lb-bobdark', pos: '50% 22%' },
-].map((s) => ({ ...s, ...LOOKS.find((l) => l.img === s.img) }));
+  { img: 'hero-balayage', pos: '50% 30%', alt: 'Melena larga con balayage rubio y ondas suaves, vista de espalda', n: 'Balayage' },
+  { img: 'hero-lacio', pos: '50% 40%', alt: 'Cabello castaño largo, lacio y brillante, junto a un ramo de flores blancas', n: 'Lacio y brillo' },
+  { img: 'hero-ondas', pos: '50% 35%', alt: 'Cabello a media espalda en tonos cenizos con ondas marcadas', n: 'Ondas en ceniza' },
+];
 ---
 <section class="hero wrap" id="hero">
   <div class="grid">
     <div class="copy">
-      <span class="eyebrow">Salón de autor · Moderna y Narvarte, CDMX</span>
+      <span class="eyebrow">Salón de belleza · Moderna y Narvarte, CDMX</span>
       <h1><span class="ln"><span>Belleza</span></span><span class="ln indent"><span>con <em>firma.</em></span></span></h1>
       <p class="sub">Color, corte y estilismo diseñados para tu rostro, tu textura y tu rutina. Aquí cada estilista firma su trabajo.</p>
       <div class="ctas">
@@ -28,7 +28,7 @@ const SLIDES = [
           {SLIDES.map((s, i) => (
             <figure class={i === 0 ? 'slide on' : 'slide'} aria-hidden={i === 0 ? 'false' : 'true'}>
               <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 84vw, 540px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
-              <figcaption class="tag">{s.n} · {s.who}</figcaption>
+              <figcaption class="tag">{s.n}</figcaption>
             </figure>
           ))}
         </div>
@@ -40,7 +40,7 @@ const SLIDES = [
     </div>
   </div>
   <div class="facts">
-    <div><b>+10 años</b><span>en CDMX, con clientas que regresan</span></div>
+    <div><b>+15 años</b><span>en CDMX, con clientas que regresan</span></div>
     <div><b>Diagnóstico</b><span>capilar incluido en tu primera visita</span></div>
     <div><b>2 sucursales</b><span>colonia Moderna y Narvarte</span></div>
   </div>

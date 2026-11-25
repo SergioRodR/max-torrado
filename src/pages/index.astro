@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Loader from '../components/Loader.astro';
-import Thread from '../components/Thread.astro';
+// import Thread from '../components/Thread.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
 import ServicesMenu from '../components/ServicesMenu.astro';
@@ -23,7 +23,8 @@ const ld = [
 ---
 <Base intro jsonld={ld}>
   <Loader />
-  <Thread />
+  {/* Línea plateada del scroll: apagada a petición del salón (2026-11-25). Para volver, descomentar.
+  <Thread /> */}
   <Hero />
   <Manifesto />
   <ServicesMenu />
