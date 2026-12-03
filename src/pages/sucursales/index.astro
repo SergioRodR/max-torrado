@@ -8,7 +8,7 @@ import { u } from '../../lib/url.js';
 const abs = (p) => new URL(u(p), Astro.site).href;
 ---
 <Base title="Sucursales en Moderna y Narvarte" description="Max Torrado Salón tiene dos sucursales en la alcaldía Benito Juárez, CDMX: colonia Moderna y Narvarte. Horarios, teléfonos y cómo llegar." jsonld={crumbsLD([['Inicio', abs('/')], ['Sucursales', abs('/sucursales/')]])}>
-  <PageHead crumbs={[['Inicio', '/'], ['Sucursales']]} eyebrow="Sucursales" title="Dos casas,<br>el mismo <em>estándar</em>." lede="Elige la sucursal que te quede más cerca: el mismo equipo, el mismo menú y la misma atención." />
+  <PageHead crumbs={[['Inicio', '/'], ['Sucursales']]} title="Dos casas,<br>el mismo <em>estándar</em>." lede="Elige la sucursal que te quede más cerca: el mismo equipo, el mismo menú y la misma atención." />
   <Branches showHead={false} />
   <CtaBand />
 </Base>

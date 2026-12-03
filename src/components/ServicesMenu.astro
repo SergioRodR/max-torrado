@@ -6,7 +6,7 @@ import { wa, money } from '../data/site.js';
 import { u } from '../lib/url.js';
 
 interface Props { showHead?: boolean; initial?: string }
-const { showHead = true, initial = 'rubios' } = Astro.props;
+const { showHead = true, initial = CATS[0].k } = Astro.props;
 const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const figs = Object.fromEntries(await Promise.all(CATS.map(async (c) => [c.k, (await getImage({ src: IMG[c.img], width: 900 })).src])));
 const first = CATS.find((c) => c.k === initial) ?? CATS[0];
@@ -15,7 +15,7 @@ const titleHtml = (t: string) => t.replace(/^(\S+)/, '<em>$1</em>');
 <section class="carta wrap" id="carta">
   {showHead && (
     <div class="head">
-      <div><span class="eyebrow">Servicios</span><h2 class="h2">Todo lo que <em>hacemos</em>,<br />en un solo menú.</h2></div>
+      <div><h2 class="h2">Todo lo que <em>hacemos</em>,<br />en un solo menú.</h2></div>
       <p class="note">Precios desde, según largo y densidad. Los confirmamos tras el diagnóstico, antes de empezar.</p>
     </div>
   )}
@@ -24,7 +24,7 @@ const titleHtml = (t: string) => t.replace(/^(\S+)/, '<em>$1</em>');
       {CATS.map((c, i) => (
         <>
           {(i === 0 || CATS[i - 1].g !== c.g) && <span class="grp">{c.g}</span>}
-          <button role="tab" id={`t-${c.k}`} data-k={c.k} aria-controls={`p-${c.k}`} aria-selected={String(c.k === first.k)}><b>{c.t}</b><small>{c.items.length}</small></button>
+          <button role="tab" id={`t-${c.k}`} data-k={c.k} aria-controls={`p-${c.k}`} aria-selected={String(c.k === first.k)}><b>{c.t}</b></button>
         </>
       ))}
     </nav>

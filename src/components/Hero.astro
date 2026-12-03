@@ -16,10 +16,10 @@ const SLIDES = [
     <div class="copy">
       <span class="eyebrow">Salón de belleza · Moderna y Narvarte, CDMX</span>
       <h1><span class="ln"><span>Belleza</span></span><span class="ln indent"><span>con <em>firma.</em></span></span></h1>
-      <p class="sub">Color, corte y estilismo diseñados para tu rostro, tu textura y tu rutina. Aquí cada estilista firma su trabajo.</p>
+      <p class="sub">Técnica, conocimiento y precisión al servicio de tu imagen.</p>
       <div class="ctas">
         <a class="btn btn-silver" href={wa('Hola, me gustaría agendar una cita en Max Torrado Salón.')} target="_blank" rel="noopener">Reservar mi cita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-        <a class="btn btn-line" href={u('/equipo/')}>Conocer al equipo</a>
+        {/* <a class="btn btn-line" href={u('/equipo/')}>Conocer al equipo</a> */}
       </div>
     </div>
     <div class="frame-wrap">
@@ -27,7 +27,7 @@ const SLIDES = [
         <div class="slides" id="heroSlides">
           {SLIDES.map((s, i) => (
             <figure class={i === 0 ? 'slide on' : 'slide'} aria-hidden={i === 0 ? 'false' : 'true'}>
-              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 84vw, 540px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
+              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 92vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
               <figcaption class="tag">{s.n}</figcaption>
             </figure>
           ))}
@@ -82,13 +82,13 @@ const SLIDES = [
   frame.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); stop(); play(); } }, { passive: true });
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
   play();
-  // destellos del logo alrededor de la foto
-  const STAR = '<svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12 7-.6 11.4-5.6 12-12z"/></svg>';
+  // destellos del logo alrededor de la foto (apagados en la fase 2; para volver, quitar el comentario)
+  /* const STAR = '<svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12 7-.6 11.4-5.6 12-12z"/></svg>';
   [[-4, 14, 16, 0], [97, 4, 11, 1.1], [101, 52, 14, 2], [-5, 70, 9, 0.6], [90, 95, 12, 1.7]].forEach(([x, y, s, d]) => {
     const e = document.createElement('span');
     e.className = 'spark'; e.setAttribute('aria-hidden', 'true');
     e.style.cssText = `left:${x}%;top:${y}%;--s:${s}px;--dl:${d}s`;
     e.innerHTML = STAR;
     $('.frame-wrap').appendChild(e);
-  });
+  }); */
 </script>

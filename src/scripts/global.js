@@ -29,7 +29,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.co
 
 // ---------- Cursor ----------
 const cur = $('#cur');
-if (FINE) {
+if (FINE && cur) {
   let cx = 0, cy = 0, tx = 0, ty = 0;
   addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
   document.addEventListener('pointerleave', () => cur.classList.remove('on'));

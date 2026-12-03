@@ -2,7 +2,7 @@
 // items: [nombre, duración, precio desde (null = valoración, 0 = incluido), descripción]
 export const CATS = [
   {
-    k: 'corte', slug: 'corte', g: 'Cabello', t: 'Corte', img: 'svc-corte',
+    k: 'corte', slug: 'dama', g: 'Cabello', t: 'Dama', prep: 'para', img: 'svc-corte',
     d: 'Estudio de rostro, textura y rutina antes de la primera tijera.',
     seo: 'Cortes de autor para dama en las colonias Moderna y Narvarte, CDMX: bob, pixie, capas y flequillos diseñados con visagismo para tu rostro y tu rutina.',
     long: 'Antes de cortar estudiamos la forma de tu rostro, la textura y la caída natural de tu cabello, y cómo te peinas en el día a día. El resultado es un corte que se ve bien el día uno y sigue viéndose bien seis semanas después.',
@@ -12,6 +12,19 @@ export const CATS = [
       ['Corte y peinado', '90 min', 900, 'Corte de autor con brushing o ondas para salir lista.'],
       ['Flequillo y retoque', '20 min', 200, 'Cortina, recto o desfilado. Entre cortes, sin cita larga.'],
       ['Corte infantil', '30 min', 350, 'Hasta 10 años, con paciencia y sin prisas.'],
+    ],
+  },
+  {
+    k: 'caballero', slug: 'caballero', g: 'Cabello', t: 'Caballero', prep: 'para', img: 'svc-caballero',
+    d: 'Precisión de barbería con la calma de un salón.',
+    seo: 'Corte de caballero, fade y barba con toalla caliente en las colonias Moderna y Narvarte, CDMX.',
+    long: 'Cortes masculinos de precisión, degradados limpios y arreglo de barba con navaja y toalla caliente, en un ambiente tranquilo y sin prisas.',
+    items: [
+      ['Corte de caballero', '45 min', 380, 'Tijera o máquina, lavado y peinado.'],
+      ['Fade', '50 min', 420, 'Degradado limpio, bajo, medio o alto.'],
+      ['Barba con toalla caliente', '30 min', 280, 'Perfilado, navaja y aceites.'],
+      ['Corte y barba', '75 min', 600, 'El servicio completo.'],
+      ['Camuflaje de canas', '30 min', 450, 'Reduce las canas sin que se note el color.'],
     ],
   },
   {
@@ -38,6 +51,7 @@ export const CATS = [
       ['Babylights', '3 h', 2600, 'Mechas finísimas para una luz natural y uniforme.'],
       ['Highlights y contouring', '2 a 3 h', 2200, 'Luz enfocada alrededor del rostro para iluminar facciones.'],
       ['Soft root melt', '2 h', 1800, 'Raíz difuminada para que el crecimiento no marque línea.'],
+      ['Integración de canas', '2 a 3 h', 2400, 'Luces y matices que funden las canas con tu color para un look natural.'],
       ['AirTouch', '4 h', 3200, 'Degradado ultra suave con secadora para un rubio sin cortes.'],
       ['Rubio platino', '4 a 5 h', 3500, 'Aclarado completo y matiz perla. Puede requerir dos sesiones.'],
     ],
@@ -57,19 +71,19 @@ export const CATS = [
     ],
   },
   {
-    k: 'peinado', slug: 'peinado-y-eventos', g: 'Cabello', t: 'Peinado y eventos', img: 'svc-peinado',
-    d: 'Ondas, recogidos y brushing que duran toda la noche.',
-    seo: 'Peinados para eventos en CDMX: brushing, ondas, recogidos y paquetes de peinado y maquillaje para graduaciones, bodas e invitadas.',
-    long: 'Peinados pensados para durar la noche entera y verse bien en cada foto. Te recomendamos llegar con el cabello limpio y seco, y traer una foto de tu vestido o accesorios.',
+    k: 'peinado', slug: 'peinado', g: 'Cabello', t: 'Peinado', img: 'svc-peinado',
+    d: 'Ondas, recogidos y brushing con acabado impecable y duradero.',
+    seo: 'Peinados en CDMX: brushing, ondas, recogidos y looks completos de peinado y maquillaje en las colonias Moderna y Narvarte.',
+    long: 'Peinados diseñados para tu rostro, tu textura y tu estilo, con un acabado que se mantiene impecable por horas. Te recomendamos llegar con el cabello limpio y seco; si tienes una referencia de lo que buscas, tráela.',
     items: [
       ['Brushing', '40 min', 380, 'Secado con volumen, liso pulido o puntas hacia dentro.'],
-      ['Ondas de evento', '60 min', 650, 'Ondas definidas o glam, fijadas para durar.'],
+      ['Ondas', '60 min', 650, 'Ondas definidas o glam, fijadas para durar.'],
       ['Recogido', '75 min', 900, 'Chongo pulido, bajo o despeinado chic.'],
-      ['Peinado y maquillaje', '2 h', 1700, 'Look completo para graduaciones, bodas e invitadas.'],
+      ['Peinado y maquillaje', '2 h', 1700, 'Look completo de peinado y maquillaje, en armonía con tu estilo.'],
     ],
   },
   {
-    k: 'novias', slug: 'novias', g: 'Cabello', t: 'Novias', img: 'svc-novias',
+    k: 'novias', slug: 'novias', g: 'Cabello', t: 'Novias', prep: 'para', img: 'svc-novias',
     d: 'Acompañamos todo el proceso: prueba, día de la boda y retoques.',
     seo: 'Peinado y maquillaje de novia en CDMX: prueba previa, servicio el día de la boda en salón o a domicilio, y paquetes para damas y mamás.',
     long: 'Planeamos tu look de novia contigo desde la prueba: probamos opciones con tu vestido y accesorios, y el día de la boda te acompañamos con el peinado, el maquillaje y un retoque antes de la ceremonia.',
@@ -81,25 +95,12 @@ export const CATS = [
     ],
   },
   {
-    k: 'caballero', slug: 'caballero', g: 'Cabello', t: 'Caballero', img: 'svc-caballero',
-    d: 'Precisión de barbería con la calma de un salón.',
-    seo: 'Corte de caballero, fade y barba con toalla caliente en las colonias Moderna y Narvarte, CDMX.',
-    long: 'Cortes masculinos de precisión, degradados limpios y arreglo de barba con navaja y toalla caliente, en un ambiente tranquilo y sin prisas.',
-    items: [
-      ['Corte de caballero', '45 min', 380, 'Tijera o máquina, lavado y peinado.'],
-      ['Fade', '50 min', 420, 'Degradado limpio, bajo, medio o alto.'],
-      ['Barba con toalla caliente', '30 min', 280, 'Perfilado, navaja y aceites.'],
-      ['Corte y barba', '75 min', 600, 'El servicio completo.'],
-      ['Camuflaje de canas', '30 min', 450, 'Reduce las canas sin que se note el color.'],
-    ],
-  },
-  {
     k: 'maquillaje', slug: 'maquillaje', g: 'Belleza', t: 'Maquillaje', img: 'svc-maquillaje',
     d: 'Piel luminosa y acabados que resisten fotos y horas.',
     seo: 'Maquillaje social y de noche en CDMX, y clases de automaquillaje personalizadas.',
-    long: 'Maquillaje que respeta tus facciones: piel luminosa, acabados de larga duración y la intensidad que pide tu evento. También enseñamos tu propia rutina con tus productos.',
+    long: 'Maquillaje que respeta tus facciones: piel luminosa, acabados de larga duración y la intensidad que buscas. También enseñamos tu propia rutina con tus productos.',
     items: [
-      ['Maquillaje social', '60 min', 900, 'Natural o glam para día y eventos.'],
+      ['Maquillaje social', '60 min', 900, 'Natural o glam, de día o de noche.'],
       ['Maquillaje de noche', '75 min', 1100, 'Ojos definidos y larga duración.'],
       ['Clase de automaquillaje', '2 h', 1500, 'Aprende tu rutina con tus propios productos.'],
     ],
@@ -117,7 +118,7 @@ export const CATS = [
     ],
   },
   {
-    k: 'unas', slug: 'unas', g: 'Belleza', t: 'Uñas', img: 'svc-unas',
+    k: 'unas', slug: 'manicura-y-pedicura', g: 'Belleza', t: 'Manicura y pedicura', img: 'svc-unas',
     d: 'Manos y pies impecables con productos profesionales.',
     seo: 'Manicure, pedicure, gelish, uñas acrílicas y nail art en CDMX.',
     long: 'Manicure y pedicure con productos profesionales y herramientas esterilizadas, desde un esmalte clásico hasta acrílicas y nail art.',

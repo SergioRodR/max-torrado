@@ -1,0 +1,41 @@
+---
+// Portada: cuatro categorías destacadas con foto grande. El menú completo con buscador vive en /servicios/.
+import { Image } from 'astro:assets';
+import { IMG } from '../lib/images.js';
+import { CATS, TOTAL_SERVICIOS, catByKey } from '../data/servicios.js';
+import { money } from '../data/site.js';
+import { u } from '../lib/url.js';
+
+const KEYS = ['corte', 'color', 'rubios', 'trat'];
+const list = KEYS.map(catByKey).filter(Boolean);
+const minPrice = (c) => Math.min(...c.items.map((i) => i[2]).filter((p) => p !== null && p > 0));
+---
+<section class="feat wrap" id="carta">
+  <div class="feat-head">
+    <h2 class="h2">Nuestras <em>especialidades</em>.</h2>
+    <div class="feat-side">
+      <p class="lede">Precios desde, según largo y densidad. Los confirmamos tras el diagnóstico, antes de empezar.</p>
+      <a class="btn btn-line" href={u('/servicios/')}>Ver los {TOTAL_SERVICIOS} servicios</a>
+    </div>
+  </div>
+  <div class="feat-grid">
+    {list.map((c) => (
+      <a class="feat-card" href={u(`/servicios/${c.slug}/`)}>
+        <div class="ph"><Image src={IMG[c.img]} alt="" widths={[480, 760, 1100]} sizes="(max-width: 860px) 82vw, 46vw" /></div>
+        <div class="txt">
+          <h3>{c.t}</h3>
+          <p>{c.d}</p>
+          <span class="from">Desde {money(minPrice(c))} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    ))}
+  </div>
+  <nav class="feat-more" aria-label="Otras categorías de servicios">
+    <span class="lbl">También hacemos</span>
+    <ul>
+      {CATS.filter((c) => !KEYS.includes(c.k)).map((c) => (
+        <li><a href={u(`/servicios/${c.slug}/`)}><b>{c.t}</b><span>desde {money(minPrice(c))}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</section>

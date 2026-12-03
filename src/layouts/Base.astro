@@ -26,7 +26,7 @@ const NAV = [
 const isCurrent = (href: string) => path === u(href) || path.startsWith(u(href));
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 const year = new Date().getFullYear();
-const footCats = CATS.filter((c) => ['rubios', 'color', 'corte', 'trat', 'novias'].includes(c.k));
+const footCats = CATS.filter((c) => ['corte', 'caballero', 'color', 'rubios', 'trat', 'novias'].includes(c.k));
 ---
 <!doctype html>
 <html lang="es-MX">
@@ -60,8 +60,9 @@ const footCats = CATS.filter((c) => ['rubios', 'color', 'corte', 'trat', 'novias
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
+  {/* Fase 2: textura de grano y cursor personalizado apagados. Para volver, descomentar.
   <div class="grain" aria-hidden="true"></div>
-  <div class="cur" id="cur" aria-hidden="true"><span>Ver</span></div>
+  <div class="cur" id="cur" aria-hidden="true"><span>Ver</span></div> */}
 
   <header class="nav" id="nav">
     <div class="wrap in">
