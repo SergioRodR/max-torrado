@@ -28,6 +28,7 @@ const ARR_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         </div>
       )}
     </div>
+    <div id="trackPin">
     <div class="track" id="track">
       {looks.map((l) => (
         <figure class="shot" data-f={l.f} data-cat={l.cat} data-slug={l.slug} data-n={l.n} data-tec={l.tec} data-tm={l.tm} data-full={l.full}>
@@ -37,6 +38,7 @@ const ARR_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           <figcaption><div><b>{l.n}</b><span>{l.tec}</span></div><a class="want" href={wa(lookMsg(l))} target="_blank" rel="noopener">Quiero este look</a></figcaption>
         </figure>
       ))}
+    </div>
     </div>
   </div>
 </section>

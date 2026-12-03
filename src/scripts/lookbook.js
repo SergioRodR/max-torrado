@@ -1,6 +1,13 @@
-// Lookbook: carrusel horizontal con desplazamiento nativo, flechas, filtros por estilo
-// y visor ampliado con "Quiero este look" (WhatsApp) y "Ver en el menú".
+// Lookbook: carrusel horizontal con flechas, filtros por estilo y visor ampliado con "Quiero este look"
+// (WhatsApp) y "Ver en el menú". En escritorio el título se va con el scroll, el carrusel se queda fijo
+// bajo el menú y avanza con el scroll de la página; en móvil (o con "reducir movimiento") es un carrusel normal que se desliza con el dedo.
 import { $, $$, RM, WA } from './dom.js';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+
+// Cuánto scroll vertical cuesta recorrer el carrusel: 0.5 = la mitad de su ancho (avanza más rápido que el scroll).
+const SPEED = 0.5;
 
 const lookMsg = (s) =>
   `Hola, vi el look "${s.dataset.n}" (${s.dataset.tec}) en su sitio y me gustaría algo similar. ¿Me pueden asesorar?`;
@@ -10,6 +17,7 @@ export function initLookbook() {
   if (!tr) return;
   const shots = $$('.shot', tr);
   let shown = shots.slice();
+  let st = null; // ScrollTrigger activo solo en escritorio
 
   const dist = () => Math.max(0, tr.scrollWidth - tr.clientWidth);
   const shotX = (i) => Math.min(dist(), shown[i].offsetLeft - shown[0].offsetLeft);
@@ -32,11 +40,29 @@ export function initLookbook() {
   function goShot(i) {
     if (!shown.length) return;
     i = Math.max(0, Math.min(shown.length - 1, i));
+    // fijado: las flechas mueven la página hasta el punto del scroll que corresponde a esa foto
+    if (st) { const d = dist(); scrollTo({ top: st.start + (d ? shotX(i) / d : 0) * (st.end - st.start), behavior: RM ? 'auto' : 'smooth' }); return; }
     tr.scrollTo({ left: shotX(i), behavior: RM ? 'auto' : 'smooth' });
   }
   $('#lbPrev').addEventListener('click', () => goShot(curIndex() - 1));
   $('#lbNext').addEventListener('click', () => goShot(curIndex() + 1));
   tr.addEventListener('scroll', updCount, { passive: true });
+
+  if (!RM) {
+    ScrollTrigger.matchMedia({
+      '(min-width:900px)': () => {
+        const sec = $('#lookbook');
+        sec.classList.add('pinned');
+        st = ScrollTrigger.create({
+          trigger: '#trackPin', pin: '#trackPin', start: 'top top+=96', end: () => '+=' + Math.max(1, dist() * SPEED),
+          invalidateOnRefresh: true,
+          onUpdate: (self) => { tr.scrollLeft = self.progress * dist(); },
+          onRefresh: (self) => { tr.scrollLeft = self.progress * dist(); },
+        });
+        return () => { sec.classList.remove('pinned'); st = null; };
+      },
+    });
+  }
 
   // filtros por estilo
   $$('.lfilters .chip').forEach((c) => c.addEventListener('click', () => {
@@ -44,7 +70,10 @@ export function initLookbook() {
     $$('.lfilters .chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
     shots.forEach((s) => (s.hidden = !(f === 'all' || s.dataset.f === f)));
     shown = shots.filter((s) => !s.hidden);
-    tr.scrollTo({ left: 0, behavior: 'auto' });
+    // el ancho del carrusel cambia: se recalcula el tramo fijado y se vuelve al inicio del lookbook
+    // (los filtros están arriba del carrusel, así que el scroll se queda donde está)
+    if (st) { tr.scrollLeft = 0; ScrollTrigger.refresh(); }
+    else tr.scrollTo({ left: 0, behavior: 'auto' });
     if (!RM) shown.forEach((s, i) => s.animate(
       [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
       { duration: 600, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
