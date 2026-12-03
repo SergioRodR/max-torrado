@@ -44,7 +44,7 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
   </header>
 
   <section class="wrap block" id="lista">
-    <div class="block-head"><div><span class="eyebrow">Servicios y precios</span><h2 class="h3">Lo que incluye <em>{c.t.toLowerCase()}</em>.</h2></div></div>
+    <div class="block-head"><div><span class="eyebrow">Servicios y precios</span><h2 class="h3">Servicios {c.prep ?? 'de'} <em>{c.t.toLowerCase()}</em>.</h2></div></div>
     <ul class="svc-list list-wrap">
       {c.items.map(([n, t, p, d], i) => (
         <li class="svc-row" style={`--i:${i}`}>
@@ -58,7 +58,7 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
         </li>
       ))}
     </ul>
-    <p class="lede" style="font-size:.9rem;margin-top:22px">Precios desde, según largo y densidad del cabello. Confirmamos el precio final tras el diagnóstico, antes de empezar.</p>
+    <p class="lede" style="font-size:1rem;margin-top:22px">Precios desde, según largo y densidad del cabello. Confirmamos el precio final tras el diagnóstico, antes de empezar.</p>
   </section>
 
   {people.length > 0 && (
@@ -69,7 +69,7 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
           <a href={u(`/equipo/#${p.id}`)}>
             <div class={p.img ? 'portrait' : 'portrait color'}>
               {p.img ? <Image src={IMG[p.img]} alt={p.n} widths={[320, 560]} sizes="(max-width: 600px) 90vw, 22vw" style={`object-position:${p.pos}`} /> : <div class="mono"><span class="logo-foil"></span></div>}
-              <span class="yrs">{p.y}</span>
+              {p.y && <span class="yrs">{p.y}</span>}
             </div>
             <div><b>{p.n}</b><span>{p.r}</span></div>
           </a>
@@ -85,7 +85,7 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
         {looks.map((l) => (
           <figure class="shot">
             <div class="ph"><Image src={IMG[l.img]} alt={l.alt} widths={[360, 600]} sizes="(max-width: 600px) 90vw, 25vw" style={l.pos ? `object-position:${l.pos}` : undefined} /></div>
-            <figcaption><div><b>{l.n}</b><span>{l.tec} · {l.who}</span></div><a class="want" href={wa(lookMsg(l))} target="_blank" rel="noopener">Quiero este look</a></figcaption>
+            <figcaption><div><b>{l.n}</b><span>{l.tec}</span></div><a class="want" href={wa(lookMsg(l))} target="_blank" rel="noopener">Quiero este look</a></figcaption>
           </figure>
         ))}
       </div>

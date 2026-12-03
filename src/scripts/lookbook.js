@@ -7,7 +7,7 @@ import { buildThread } from './thread.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const lookMsg = (s) =>
-  `Hola, vi el look "${s.dataset.n}" (${s.dataset.tec} con ${s.dataset.who}) en su sitio y me gustaría algo similar. ¿Me pueden asesorar?`;
+  `Hola, vi el look "${s.dataset.n}" (${s.dataset.tec}) en su sitio y me gustaría algo similar. ¿Me pueden asesorar?`;
 
 export function initLookbook() {
   const tr = $('#track');
@@ -26,11 +26,13 @@ export function initLookbook() {
     shown.forEach((s, i) => { const d = Math.abs(shotX(i) - x); if (d < bd) { bd = d; best = i; } });
     return best;
   };
+  // contador y barra de progreso retirados en la fase 2: solo se actualizan si existen
   const pad = (n) => String(n).padStart(2, '0');
   function updCount() {
-    $('#lbCount').textContent = pad(curIndex() + 1) + ' / ' + pad(shown.length);
+    const c = $('#lbCount'), p = $('#lbProg');
+    if (c) c.textContent = pad(curIndex() + 1) + ' / ' + pad(shown.length);
     const d = dist();
-    $('#lbProg').style.setProperty('--p', (d ? Math.max(0.06, Math.min(1, curX() / d)) : 1).toFixed(3));
+    if (p) p.style.setProperty('--p', (d ? Math.max(0.06, Math.min(1, curX() / d)) : 1).toFixed(3));
   }
   function goShot(i) {
     if (!shown.length) return;
@@ -86,7 +88,7 @@ export function initLookbook() {
     const s = shown[li], im = $('img', s);
     $('#lbImg').src = s.dataset.full;
     $('#lbImg').alt = im.alt;
-    $('#lbCap').innerHTML = `<b>${s.dataset.n}</b><span>${s.dataset.tec} · con ${s.dataset.who} · ${s.dataset.tm} aprox.</span>`;
+    $('#lbCap').innerHTML = `<b>${s.dataset.n}</b><span>${s.dataset.tec} · ${s.dataset.tm} aprox.</span>`;
     $('#lbWant').href = WA + encodeURIComponent(lookMsg(s));
     const svc = $('#lbSvc');
     svc.dataset.cat = s.dataset.cat;

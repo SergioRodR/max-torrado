@@ -11,7 +11,7 @@ const { showHead = true } = Astro.props;
 <section class="team wrap" id="equipo">
   {showHead && (
     <div class="top">
-      <div><span class="eyebrow">El equipo</span><h2 class="h2">Conoce a nuestro <em>equipo</em>.</h2></div>
+      <div><h2 class="h2">Conoce a nuestro <em>equipo</em>.</h2></div>
       <p class="lede">Detrás de cada resultado hay una persona con su propia especialidad. Así sabes quién hace qué en Max Torrado.</p>
     </div>
   )}
@@ -32,14 +32,14 @@ const { showHead = true } = Astro.props;
           {p.img
             ? <Image src={IMG[p.img]} alt={`${p.n}, ${p.r.toLowerCase()} en Max Torrado Salón`} widths={[400, 700, 1000]} sizes="(max-width: 860px) 82vw, 30vw" style={`object-position:${p.pos}`} />
             : <div class="mono"><span class="logo-foil"></span></div>}
-          <span class="yrs">{p.y}</span>
+          {p.y && <span class="yrs">{p.y}</span>}
         </div>
         <div class="info">
           <h3>{p.n}</h3>
           <div class="role">{p.r}</div>
           <q>{p.q}</q>
-          <dl><dt>Firma</dt><dd>{p.firma}</dd><dt>Ideal para</dt><dd>{p.ideal}</dd></dl>
-          <div class="tags">{p.tags.map((t) => <span>{t}</span>)}</div>
+          <dl><dt>Firma</dt><dd>{p.firma}</dd><dt>Especialidad</dt><dd>{p.esp}</dd></dl>
+          {p.tags.length > 0 && <div class="tags">{p.tags.map((t) => <span>{t}</span>)}</div>}
           <p class="see">{p.cats.map((k) => { const c = catByKey(k); return <a href={u(`/servicios/${c.slug}/`)}>{c.t}</a>; })}</p>
         </div>
       </article>

@@ -1,10 +1,13 @@
 ---
 // Las palabras entre | | se resaltan en plateado. El texto se ilumina palabra por palabra con el scroll.
-const text = 'No hacemos looks en serie. Leemos tu cabello, escuchamos cómo vives y diseñamos un resultado que se ve |increíble| hoy y crece |bien| en seis semanas.';
+// Texto anterior (por si se quiere volver a él):
+// const text = 'No hacemos looks en serie. Leemos tu cabello, escuchamos cómo vives y diseñamos un resultado que se ve |increíble| hoy y crece |bien| en seis semanas.';
+const text = 'Estudio de imagen para quienes entienden que |la presencia transforma.| Revelamos y potenciamos lo mejor de cada persona a través del cabello, el estilo y la atención al detalle.';
 const words = text.split(/(\|[^|]+\|)|\s+/).filter(Boolean).map((w) => (w.startsWith('|') ? { w: w.slice(1, -1), silver: true } : { w, silver: false }));
 ---
 <section class="manifesto wrap" id="manifesto">
-  <span class="eyebrow">La casa</span>
+  {/* <span class="eyebrow">La casa</span> */}
+  <span class="eyebrow">Propuesta de valor</span>
   <p id="mText">{words.map((x, i) => <><span class={x.silver ? 'w silver' : 'w'}>{x.w}</span>{i < words.length - 1 ? ' ' : ''}</>)}</p>
   <div class="sig"><span class="logo-foil"></span><span>Fundado por Max Torrado</span></div>
 </section>

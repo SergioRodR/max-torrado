@@ -12,7 +12,7 @@ const minPrice = (c) => Math.min(...c.items.map((i) => i[2]).filter((p) => p !==
 <div class="catcards">
   {list.map((c) => (
     <a class="catcard rv" href={u(`/servicios/${c.slug}/`)}>
-      <div class="ph"><Image src={IMG[c.img]} alt="" widths={[320, 520, 760]} sizes="(max-width: 600px) 90vw, 25vw" /><span class="n">{c.items.length} servicios</span></div>
+      <div class="ph"><Image src={IMG[c.img]} alt="" widths={[320, 520, 760]} sizes="(max-width: 600px) 90vw, 25vw" /></div>
       <h3>{c.t}</h3>
       <p>{c.d}</p>
       <span class="from">Desde {money(minPrice(c))}</span>
