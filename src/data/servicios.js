@@ -118,7 +118,7 @@ export const CATS = [
     ],
   },
   {
-    k: 'unas', slug: 'unas', g: 'Belleza', t: 'Uñas', img: 'svc-unas',
+    k: 'unas', slug: 'manicura-y-pedicura', g: 'Belleza', t: 'Manicura y pedicura', img: 'svc-unas',
     d: 'Manos y pies impecables con productos profesionales.',
     seo: 'Manicure, pedicure, gelish, uñas acrílicas y nail art en CDMX.',
     long: 'Manicure y pedicure con productos profesionales y herramientas esterilizadas, desde un esmalte clásico hasta acrílicas y nail art.',

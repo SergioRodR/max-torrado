@@ -17,7 +17,7 @@ const { showHead = true } = Astro.props;
         <h3 set:html={b.nameHtml} />
         <dl>
           <dt>Dirección</dt><dd>{b.street ?? `Col. ${b.colonia}, ${b.locality}, CDMX`}</dd>
-          <dt>Horario</dt><dd>{b.hours.filter(([, h]) => h !== 'Cerrado').map(([d, h]) => `${d} ${h}`).join(' · ')}</dd>
+          <dt>Horario</dt><dd>{b.hours.filter(([, h]) => h !== 'Cerrado').map(([d, h]) => <span class="hl">{d} {h}</span>)}</dd>
           <dt>Teléfono</dt><dd><a href={`tel:${b.phone}`}>{b.phoneLabel}</a></dd>
         </dl>
         <div class="acts">

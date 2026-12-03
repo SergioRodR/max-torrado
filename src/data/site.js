@@ -4,7 +4,7 @@ export const SITE = {
   shortName: 'Max Torrado',
   tagline: 'Belleza con firma',
   description:
-    'Salón de belleza en las colonias Moderna y Narvarte, CDMX. Balayage, rubios, color, corte, tratamientos, peinado, novias, maquillaje y uñas.',
+    'Salón de belleza en las colonias Moderna y Narvarte, CDMX. Balayage, rubios, color, corte, tratamientos, peinado, novias, maquillaje, manicura y pedicura.',
   whatsapp: '525531403795',
   whatsappLabel: '55 3140 3795',
   phone: '+525565836855',

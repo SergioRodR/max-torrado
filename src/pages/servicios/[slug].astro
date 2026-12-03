@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CatCards from '../../components/CatCards.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import CarNav from '../../components/CarNav.astro';
 import { CATS } from '../../data/servicios.js';
 import { TEAM } from '../../data/equipo.js';
 import { LOOKS, lookMsg } from '../../data/looks.js';
@@ -45,7 +46,8 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
 
   <section class="wrap block" id="lista">
     <div class="block-head"><div><span class="eyebrow">Servicios y precios</span><h2 class="h3">Servicios {c.prep ?? 'de'} <em>{c.t.toLowerCase()}</em>.</h2></div></div>
-    <ul class="svc-list list-wrap">
+    <div class="list-split">
+    <ul class="svc-list">
       {c.items.map(([n, t, p, d], i) => (
         <li class="svc-row" style={`--i:${i}`}>
           <div><h3 class="nm" style="margin:0;font-weight:400">{n}</h3></div>
@@ -58,22 +60,30 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
         </li>
       ))}
     </ul>
-    <p class="lede" style="font-size:1rem;margin-top:22px">Precios desde, según largo y densidad del cabello. Confirmamos el precio final tras el diagnóstico, antes de empezar.</p>
+    <aside class="list-aside">
+      <p>Precios desde, según largo y densidad del cabello. Confirmamos el precio final tras el diagnóstico, antes de empezar.</p>
+      <a class="btn btn-silver" href={wa(`Hola, me interesa un servicio de ${c.t.toLowerCase()}. ¿Qué disponibilidad tienen?`)} target="_blank" rel="noopener">Pedir cita</a>
+      <a class="btn btn-line" href={u('/sucursales/')}>Ver sucursales</a>
+    </aside>
+    </div>
   </section>
 
   {people.length > 0 && (
     <section class="wrap block">
       <div class="block-head"><div><span class="eyebrow">Especialistas</span><h2 class="h3">Quién lo <em>hace</em>.</h2></div><a class="btn btn-line" href={u('/equipo/')}>Todo el equipo</a></div>
-      <div class="mteam">
+      <div data-car={people.length > 3 || undefined}>
+      {people.length > 3 && <CarNav label="Especialistas" />}
+      <div class={people.length > 3 ? 'mteam is-car' : 'mteam'} data-car-track={people.length > 3 || undefined}>
         {people.map((p) => (
           <a href={u(`/equipo/#${p.id}`)}>
             <div class={p.img ? 'portrait' : 'portrait color'}>
-              {p.img ? <Image src={IMG[p.img]} alt={p.n} widths={[320, 560]} sizes="(max-width: 600px) 90vw, 22vw" style={`object-position:${p.pos}`} /> : <div class="mono"><span class="logo-foil"></span></div>}
+              {p.img ? <Image src={IMG[p.img]} alt={p.n} widths={[400, 640, 900]} sizes="(max-width: 860px) 78vw, 30vw" style={`object-position:${p.pos}`} /> : <div class="mono"><span class="logo-foil"></span></div>}
               {p.y && <span class="yrs">{p.y}</span>}
             </div>
             <div><b>{p.n}</b><span>{p.r}</span></div>
           </a>
         ))}
+      </div>
       </div>
     </section>
   )}
@@ -84,7 +94,7 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
       <div class="lgrid">
         {looks.map((l) => (
           <figure class="shot">
-            <div class="ph"><Image src={IMG[l.img]} alt={l.alt} widths={[360, 600]} sizes="(max-width: 600px) 90vw, 25vw" style={l.pos ? `object-position:${l.pos}` : undefined} /></div>
+            <div class="ph"><Image src={IMG[l.img]} alt={l.alt} widths={[400, 640, 900]} sizes="(max-width: 860px) 78vw, 30vw" style={l.pos ? `object-position:${l.pos}` : undefined} /></div>
             <figcaption><div><b>{l.n}</b><span>{l.tec}</span></div><a class="want" href={wa(lookMsg(l))} target="_blank" rel="noopener">Quiero este look</a></figcaption>
           </figure>
         ))}

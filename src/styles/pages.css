@@ -34,9 +34,14 @@
 .block .h3 em{font-style:italic;color:var(--champagne)}
 .block-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:clamp(24px,3vw,40px)}
 .list-wrap{max-width:900px}
+.list-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.42fr);gap:clamp(32px,6vw,110px);align-items:start}
+.list-aside{position:sticky;top:110px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:28px;border:1px solid var(--line);background:var(--umber)}
+.list-aside p{margin:0 0 6px;color:var(--mute);font-size:1.03rem}
+@media (max-width:860px){.list-split{grid-template-columns:1fr}.list-aside{position:static}}
 
 /* tarjetas de categorías */
-.catcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(14px,2vw,28px)}
+.catcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+@media (max-width:1100px){.catcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .catcard{display:flex;flex-direction:column;gap:14px;min-width:0}
 .catcard .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
 .catcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
@@ -48,7 +53,7 @@
 .catcard .from{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne)}
 
 /* mini equipo */
-.mteam{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:clamp(14px,2vw,28px)}
+.mteam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .mteam a{display:flex;flex-direction:column;gap:12px}
 .mteam .portrait{aspect-ratio:4/5;max-height:none;clip-path:none}
 .mteam a:hover .portrait img{filter:none;transform:scale(1)}
@@ -56,7 +61,7 @@
 .mteam span{color:var(--champagne);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 
 /* rejilla de looks */
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(14px,2vw,28px)}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .lgrid .shot{width:auto}
 .lgrid .shot:nth-child(even){margin-top:0}
 
@@ -67,6 +72,13 @@
 .cta-band p{margin:10px 0 0;color:var(--mute)}
 .cta-band .acts{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:760px){.cta-band{grid-template-columns:1fr}}
+/* móvil: rejillas de categorías, especialistas y looks como carrusel */
+@media (max-width:860px){
+  .catcards,.mteam,.lgrid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));scroll-padding-left:max(var(--gut),env(safe-area-inset-left,0px))}
+  .catcards::-webkit-scrollbar,.mteam::-webkit-scrollbar,.lgrid::-webkit-scrollbar{display:none}
+  .catcard,.mteam a,.lgrid .shot{flex:0 0 78%;scroll-snap-align:start}
+  .lgrid .shot{width:auto}
+}
 
 /* sucursal */
 .bdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}

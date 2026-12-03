@@ -32,7 +32,7 @@ const ARR_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       {looks.map((l) => (
         <figure class="shot" data-f={l.f} data-cat={l.cat} data-slug={l.slug} data-n={l.n} data-tec={l.tec} data-tm={l.tm} data-full={l.full}>
           <button class="ph" data-cursor="Ver" aria-label={`Ver de cerca: ${l.n}`}>
-            <Image src={IMG[l.img]} alt={l.alt} widths={[360, 560, 840]} sizes="(max-width: 899px) 74vw, 27vw" style={l.pos ? `object-position:${l.pos}` : undefined} />
+            <Image src={IMG[l.img]} alt={l.alt} widths={[360, 560, 840]} sizes="(max-width: 899px) 74vw, 33vw" style={l.pos ? `object-position:${l.pos}` : undefined} />
           </button>
           <figcaption><div><b>{l.n}</b><span>{l.tec}</span></div><a class="want" href={wa(lookMsg(l))} target="_blank" rel="noopener">Quiero este look</a></figcaption>
         </figure>

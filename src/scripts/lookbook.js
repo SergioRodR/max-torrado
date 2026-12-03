@@ -1,10 +1,6 @@
-// Lookbook: carrusel horizontal (fijado al scroll en escritorio), flechas, filtros por estilo
+// Lookbook: carrusel horizontal con desplazamiento nativo, flechas, filtros por estilo
 // y visor ampliado con "Quiero este look" (WhatsApp) y "Ver en el menú".
 import { $, $$, RM, WA } from './dom.js';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { buildThread } from './thread.js';
-gsap.registerPlugin(ScrollTrigger);
 
 const lookMsg = (s) =>
   `Hola, vi el look "${s.dataset.n}" (${s.dataset.tec}) en su sitio y me gustaría algo similar. ¿Me pueden asesorar?`;
@@ -14,11 +10,10 @@ export function initLookbook() {
   if (!tr) return;
   const shots = $$('.shot', tr);
   let shown = shots.slice();
-  let st = null;
 
-  const dist = () => Math.max(0, tr.scrollWidth - tr.parentElement.clientWidth);
+  const dist = () => Math.max(0, tr.scrollWidth - tr.clientWidth);
   const shotX = (i) => Math.min(dist(), shown[i].offsetLeft - shown[0].offsetLeft);
-  const curX = () => (st ? -gsap.getProperty(tr, 'x') : tr.scrollLeft);
+  const curX = () => tr.scrollLeft;
   const curIndex = () => {
     if (!shown.length) return 0;
     const x = curX();
@@ -37,31 +32,11 @@ export function initLookbook() {
   function goShot(i) {
     if (!shown.length) return;
     i = Math.max(0, Math.min(shown.length - 1, i));
-    if (st) {
-      const y = st.start + (dist() ? shotX(i) / dist() : 0) * (st.end - st.start);
-      scrollTo({ top: Math.ceil(y) + 1, behavior: RM ? 'auto' : 'smooth' });
-    } else tr.scrollTo({ left: shotX(i), behavior: RM ? 'auto' : 'smooth' });
+    tr.scrollTo({ left: shotX(i), behavior: RM ? 'auto' : 'smooth' });
   }
   $('#lbPrev').addEventListener('click', () => goShot(curIndex() - 1));
   $('#lbNext').addEventListener('click', () => goShot(curIndex() + 1));
   tr.addEventListener('scroll', updCount, { passive: true });
-
-  if (!RM) {
-    ScrollTrigger.matchMedia({
-      '(min-width:900px)': () => {
-        const tw = gsap.to(tr, {
-          x: () => -dist(), ease: 'none',
-          scrollTrigger: {
-            trigger: '#lookbook', start: 'top top', end: () => '+=' + Math.max(1, dist()),
-            pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: updCount,
-            onRefresh: () => setTimeout(buildThread, 0),
-          },
-        });
-        st = tw.scrollTrigger;
-        return () => { st = null; };
-      },
-    });
-  }
 
   // filtros por estilo
   $$('.lfilters .chip').forEach((c) => c.addEventListener('click', () => {
@@ -69,8 +44,7 @@ export function initLookbook() {
     $$('.lfilters .chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
     shots.forEach((s) => (s.hidden = !(f === 'all' || s.dataset.f === f)));
     shown = shots.filter((s) => !s.hidden);
-    if (st) { ScrollTrigger.refresh(); scrollTo({ top: st.start + 1, behavior: 'auto' }); }
-    else tr.scrollTo({ left: 0, behavior: 'auto' });
+    tr.scrollTo({ left: 0, behavior: 'auto' });
     if (!RM) shown.forEach((s, i) => s.animate(
       [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
       { duration: 600, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }

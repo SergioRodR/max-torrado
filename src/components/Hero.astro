@@ -27,7 +27,7 @@ const SLIDES = [
         <div class="slides" id="heroSlides">
           {SLIDES.map((s, i) => (
             <figure class={i === 0 ? 'slide on' : 'slide'} aria-hidden={i === 0 ? 'false' : 'true'}>
-              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 84vw, 540px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
+              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 92vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
               <figcaption class="tag">{s.n}</figcaption>
             </figure>
           ))}
