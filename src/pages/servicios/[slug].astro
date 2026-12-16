@@ -41,7 +41,7 @@ const titleHtml = c.t.replace(/^(\S+)/, '<em>$1</em>');
         <a class="btn btn-line" href="#lista">Ver servicios y precios</a>
       </div>
     </div>
-    <div class="ph"><Image src={IMG[c.img]} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 42vw" loading="eager" /></div>
+    <div class="ph"><Image src={IMG[c.img]} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 42vw" loading="eager" style={c.pos ? `object-position:${c.pos}` : undefined} /></div>
   </header>
 
   <section class="wrap block" id="lista">

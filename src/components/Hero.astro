@@ -3,13 +3,15 @@ import { Image } from 'astro:assets';
 import { IMG } from '../lib/images.js';
 import { wa } from '../data/site.js';
 import { u } from '../lib/url.js';
-// Carrusel: cuatro fotos con rostro, alternando mujer y hombre (Pexels y Unsplash, licencia libre).
-// Son de banco, no trabajos del salón: por eso la etiqueta dice el look y no el nombre de un estilista.
+// Carrusel: seis fotos con rostro, alternando mujer y hombre. Material entregado por el cliente (PDFs de colecciones).
+// No están atribuidas a trabajos del salón: por eso la etiqueta dice el look y no el nombre de un estilista.
 const SLIDES = [
-  { img: 'hero-ondas-castanas', pos: '50% 30%', alt: 'Mujer de cabello castaño largo con ondas, mirando hacia arriba', n: 'Ondas castañas' },
-  { img: 'hero-texturizado', pos: '50% 35%', alt: 'Hombre de perfil con corte texturizado y degradado, en blanco y negro', n: 'Corte texturizado' },
-  { img: 'hero-castano', pos: '50% 25%', alt: 'Mujer de cabello castaño con ondas suaves, mirando a cámara', n: 'Castaño con ondas' },
-  { img: 'hero-rizo', pos: '50% 25%', alt: 'Joven de cabello rizado natural sobre fondo claro', n: 'Rizo natural' },
+  { img: 'hero-caramelo', pos: '50% 0%', alt: 'Mujer de cabello castaño largo con reflejos caramelo y ondas con volumen', n: 'Castaño caramelo' },
+  { img: 'hero-rizo-plata', pos: '50% 0%', alt: 'Hombre de cabello rizado plateado y barba canosa', n: 'Rizo plata' },
+  { img: 'hero-cobre', pos: '50% 0%', alt: 'Mujer de cabello largo cobrizo con ondas marcadas', n: 'Cobre con ondas' },
+  { img: 'hero-capas', pos: '50% 0%', alt: 'Joven de cabello negro con corte en capas de largo medio', n: 'Capas medias' },
+  { img: 'hero-rubio', pos: '50% 0%', alt: 'Mujer de cabello rubio, largo y lacio, en movimiento', n: 'Rubio lacio' },
+  { img: 'hero-rizo-natural', pos: '50% 0%', alt: 'Hombre de cabello oscuro con rizo natural', n: 'Rizo natural' },
 ];
 // Fotos anteriores (sin rostro), por si se quiere volver a ellas:
 // { img: 'hero-balayage', pos: '50% 30%', alt: 'Melena larga con balayage rubio y ondas suaves, vista de espalda', n: 'Balayage' },
@@ -32,12 +34,11 @@ const SLIDES = [
         <div class="slides" id="heroSlides">
           {SLIDES.map((s, i) => (
             <figure class={i === 0 ? 'slide on' : 'slide'} aria-hidden={i === 0 ? 'false' : 'true'}>
-              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(max-width: 860px) 92vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
+              <Image src={IMG[s.img]} alt={s.alt} widths={[480, 720, 900, 1086]} quality={90} sizes="(max-width: 860px) 92vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} style={`object-position:${s.pos}`} />
               <figcaption class="tag">{s.n}</figcaption>
             </figure>
           ))}
         </div>
-        <div class="sheen"></div>
         <div class="hdots" role="tablist" aria-label="Elegir foto">
           {SLIDES.map((s, i) => <button type="button" role="tab" class={i === 0 ? 'on' : ''} aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Foto ${i + 1}: ${s.n}`}></button>)}
         </div>
@@ -51,20 +52,13 @@ const SLIDES = [
   </div>
 </section>
 <script>
-  import { $, RM, FINE } from '../scripts/dom.js';
+  import { $, RM } from '../scripts/dom.js';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
   const frame = $('#heroFrame');
-  // reflejo de luz que sigue al cursor (o se mueve solo en táctil)
-  if (FINE) frame.addEventListener('pointermove', (e) => {
-    const r = frame.getBoundingClientRect();
-    frame.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-    frame.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-  });
-  else if (!RM) { let t = 0; (function s() { t += 0.006; frame.style.setProperty('--mx', 50 + Math.sin(t) * 40 + '%'); frame.style.setProperty('--my', 30 + Math.cos(t * 0.7) * 20 + '%'); requestAnimationFrame(s); })(); }
+  // Sin parallax de GSAP en las fotos: GSAP leía el scale 1.35 de la animación de entrada (zoomOut) y lo dejaba fijo.
   if (!RM) {
-    gsap.to('#heroSlides img', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero h1', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
   // carrusel: fundido cada 5 s; pausa con el cursor, el foco o pestaña oculta; sin giro automático si se prefiere menos movimiento

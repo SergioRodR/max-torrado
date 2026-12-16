@@ -37,7 +37,7 @@ const titleHtml = (t: string) => t.replace(/^(\S+)/, '<em>$1</em>');
       </label>
       <div class="svc-results svc-intro"><h3>Resultados para <em id="svcQv"></em></h3></div>
       {CATS.map((c) => (
-        <div class="svc-panel" id={`p-${c.k}`} role="tabpanel" aria-labelledby={`t-${c.k}`} data-k={c.k} data-t={c.t} data-n={c.items.length} data-img={figs[c.k]} hidden={c.k !== first.k}>
+        <div class="svc-panel" id={`p-${c.k}`} role="tabpanel" aria-labelledby={`t-${c.k}`} data-k={c.k} data-t={c.t} data-n={c.items.length} data-img={figs[c.k]} data-pos={c.pos} hidden={c.k !== first.k}>
           <div class="svc-intro">
             <h3 set:html={titleHtml(c.t)} />
             <p>{c.d} <a class="more" href={u(`/servicios/${c.slug}/`)}>Ver detalles →</a></p>
@@ -61,7 +61,7 @@ const titleHtml = (t: string) => t.replace(/^(\S+)/, '<em>$1</em>');
       <div class="svc-foot"><p>¿No encuentras lo que buscas? Te asesoramos sin compromiso.</p><a class="btn btn-line" href={u('/contacto/')}>Escríbenos</a></div>
     </div>
     <figure class="svc-fig" aria-hidden="true">
-      <div class="ph"><Image id="svcImg" src={IMG[first.img]} alt="" width={900} /></div>
+      <div class="ph"><Image id="svcImg" src={IMG[first.img]} alt="" width={900} style={first.pos ? `object-position:${first.pos}` : undefined} /></div>
       <figcaption><b id="svcFigT">{first.t}</b><span id="svcFigN">{first.items.length} servicios</span></figcaption>
     </figure>
   </div>

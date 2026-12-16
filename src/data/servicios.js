@@ -28,7 +28,7 @@ export const CATS = [
     ],
   },
   {
-    k: 'color', slug: 'color', g: 'Cabello', t: 'Color', img: 'svc-color',
+    k: 'color', slug: 'color', g: 'Cabello', t: 'Color', img: 'svc-color-mechas', pos: '50% 15%',
     d: 'Tonos profundos y duraderos, formulados para tu piel y tu historial.',
     seo: 'Coloración profesional en CDMX: color global, retoque de raíz, gloss, grey blending y color creativo con productos profesionales.',
     long: 'Formulamos cada color según tu tono de piel, tu historial químico y el mantenimiento que puedes darle. Trabajamos con marcas profesionales y técnicas que cuidan la fibra para que el brillo dure.',
@@ -42,7 +42,7 @@ export const CATS = [
     ],
   },
   {
-    k: 'rubios', slug: 'rubios-y-balayage', g: 'Cabello', t: 'Rubios y aclarados', img: 'lb-ombre',
+    k: 'rubios', slug: 'rubios-y-balayage', g: 'Cabello', t: 'Rubios y aclarados', img: 'lb-ondas-miel', pos: '50% 15%',
     d: 'Luz a mano alzada y aclarados con protección de enlaces en cada paso.',
     seo: 'Balayage, babylights, AirTouch y rubio platino en Narvarte y la colonia Moderna, CDMX, con protección de enlaces para cuidar tu cabello.',
     long: 'Los rubios son nuestra especialidad. Aclaramos a mano alzada y por capas, protegiendo los enlaces del cabello en cada paso, para lograr transiciones invisibles y un rubio que se ve sano.',

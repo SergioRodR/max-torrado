@@ -20,6 +20,7 @@ export function initServices() {
     img.classList.add('out');
     setTimeout(() => {
       img.src = p.dataset.img;
+      img.style.objectPosition = p.dataset.pos || '';
       img.onload = () => img.classList.remove('out');
     }, 220);
   }

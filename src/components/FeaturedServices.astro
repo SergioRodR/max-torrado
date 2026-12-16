@@ -21,7 +21,7 @@ const minPrice = (c) => Math.min(...c.items.map((i) => i[2]).filter((p) => p !==
   <div class="feat-grid">
     {list.map((c) => (
       <a class="feat-card" href={u(`/servicios/${c.slug}/`)}>
-        <div class="ph"><Image src={IMG[c.img]} alt="" widths={[480, 760, 1100]} sizes="(max-width: 860px) 82vw, 46vw" /></div>
+        <div class="ph"><Image src={IMG[c.img]} alt="" widths={[480, 760, 1100]} sizes="(max-width: 860px) 82vw, 46vw" style={c.pos ? `object-position:${c.pos}` : undefined} /></div>
         <div class="txt">
           <h3>{c.t}</h3>
           <p>{c.d}</p>
