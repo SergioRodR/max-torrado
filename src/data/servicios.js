@@ -71,7 +71,7 @@ export const CATS = [
     ],
   },
   {
-    k: 'peinado', slug: 'peinado', g: 'Cabello', t: 'Peinado', img: 'svc-peinado',
+    k: 'peinado', slug: 'peinado', g: 'Cabello', t: 'Peinado', img: 'svc-peinado-ondas', pos: '50% 0%',
     d: 'Ondas, recogidos y brushing con acabado impecable y duradero.',
     seo: 'Peinados en CDMX: brushing, ondas, recogidos y looks completos de peinado y maquillaje en las colonias Moderna y Narvarte.',
     long: 'Peinados diseñados para tu rostro, tu textura y tu estilo, con un acabado que se mantiene impecable por horas. Te recomendamos llegar con el cabello limpio y seco; si tienes una referencia de lo que buscas, tráela.',
