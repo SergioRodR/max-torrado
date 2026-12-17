@@ -23,7 +23,7 @@ export const TEAM = [
     q: 'La verdadera elegancia trasciende las tendencias y permanece en los detalles.',
     firma: 'Elegancia atemporal, armonía y cuidado integral de la imagen.',
     esp: 'Diseños clásicos de color y corte femenino y masculino, maquillaje social, cosmetología, manicura y pedicura.',
-    tags: ['Coloración', 'Corte clásico', 'Maquillaje social', 'Cosmetología', 'Manicura', 'Pedicura'], img: null,
+    tags: ['Coloración', 'Corte clásico', 'Maquillaje social', 'Cosmetología', 'Manicura', 'Pedicura'], img: 'team-adriana', pos: '50% 20%',
   },
 ];
 

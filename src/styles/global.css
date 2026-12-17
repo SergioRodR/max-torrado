@@ -50,7 +50,7 @@ section{position:relative;z-index:2}
 @keyframes foil{to{background-position:-220% 0}}
 
 /* ---------- Logo en foil (máscara) ---------- */
-.logo-foil{display:block;aspect-ratio:299/153;background:var(--foil);background-size:250% 100%;-webkit-mask:url("../assets/logo-alpha.png") center/contain no-repeat;mask:url("../assets/logo-alpha.png") center/contain no-repeat;animation:foil 9s linear infinite}
+.logo-foil{display:block;aspect-ratio:299/153;background:var(--foil);background-size:250% 100%;-webkit-mask:url("../assets/logo.svg") center/contain no-repeat;mask:url("../assets/logo.svg") center/contain no-repeat;animation:foil 9s linear infinite}
 .logo-foil.live{animation:none;background-position:var(--fx,50%) 0}
 
 /* ---------- Loader ---------- */

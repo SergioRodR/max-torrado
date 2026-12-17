@@ -57,7 +57,7 @@ export const CATS = [
     ],
   },
   {
-    k: 'trat', slug: 'tratamientos', g: 'Cabello', t: 'Tratamientos', img: 'svc-trat',
+    k: 'trat', slug: 'tratamientos', g: 'Cabello', t: 'Tratamientos', img: 'svc-trat', pos: '60% 50%',
     d: 'Primero el cabello sano. Rituales para reparar, hidratar y alisar.',
     seo: 'Tratamientos capilares en CDMX: diagnóstico, hidratación profunda, reconstrucción de enlaces, botox capilar, keratina y detox de cuero cabelludo.',
     long: 'Todo empieza con un diagnóstico de cuero cabelludo, porosidad y elasticidad. Con eso elegimos el ritual que tu cabello necesita, ya sea para recuperarse de una decoloración o para mantenerse manejable.',

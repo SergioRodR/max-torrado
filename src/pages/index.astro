@@ -15,7 +15,7 @@ import { u } from '../lib/url.js';
 
 const home = new URL(u('/'), Astro.site).href;
 const logo = new URL(u('/icon-512.png'), Astro.site).href;
-const og = new URL(u('/og.jpg'), Astro.site).href;
+const og = new URL(u('/og.jpg?v=2'), Astro.site).href;
 const ld = [
   orgLD(home, logo),
   ...BRANCHES.map((b) => salonLD(b, { home, pageUrl: new URL(u(`/sucursales/${b.slug}/`), Astro.site).href, image: og })),

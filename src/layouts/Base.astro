@@ -17,7 +17,7 @@ interface Props {
 const { title, description = SITE.description, image, jsonld, intro = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Salón de belleza en Moderna y Narvarte, CDMX`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(image ?? u('/og.jpg'), Astro.site).href;
+const ogImage = new URL(image ?? u('/og.jpg?v=2'), Astro.site).href;
 const path = Astro.url.pathname;
 const NAV = [
   ['/servicios/', 'Servicios'], ['/equipo/', 'Equipo'], ['/lookbook/', 'Lookbook'],
